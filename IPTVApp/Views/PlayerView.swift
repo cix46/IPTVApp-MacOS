@@ -1,7 +1,6 @@
 import AVKit
 import SwiftUI
 
-/// Sağ taraftaki oynatıcı. Kanal seçilmediyse bilgilendirme gösterir.
 struct PlayerView: View {
     let player: PlayerController
 
@@ -38,7 +37,6 @@ struct PlayerView: View {
     }
 }
 
-/// AVPlayerView'i sarar. Video, sahip olduğu alanın tamamına oturur.
 struct PlayerSurface: NSViewRepresentable {
     let player: AVPlayer
 
@@ -47,9 +45,7 @@ struct PlayerSurface: NSViewRepresentable {
         view.player = player
         view.controlsStyle = .floating
         view.allowsPictureInPicturePlayback = true
-        // Video, oran korunarak alanın tamamını kaplar (kenarlarda gerekirse siyah boşluk kalır).
         view.videoGravity = .resizeAspect
-        // Doğal video boyutuna yapışmasın; SwiftUI'nin verdiği alanı doldursun.
         view.setContentHuggingPriority(.defaultLow, for: .horizontal)
         view.setContentHuggingPriority(.defaultLow, for: .vertical)
         view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
