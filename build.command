@@ -1,8 +1,3 @@
-#!/bin/bash
-# IPTV İzleyici için uygulama paketi üretir. Xcode IDE gerekmez.
-# Gereken: Komut Satırı Araçları (xcode-select --install).
-# Çıktı: bu klasörde IPTVApp.app
-
 set -e
 cd "$(dirname "$0")"
 
