@@ -2,7 +2,6 @@ import Foundation
 
 extension PlaylistLoader {
 
-    /// Kaydedilmiş bir kaynaktan listeyi yeniden yükler.
     static func load(_ source: PlaylistSource) async throws -> [Channel] {
         switch source {
         case .remote(let url):
