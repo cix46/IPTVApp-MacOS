@@ -1,6 +1,5 @@
 import Foundation
 
-/// Bir M3U listesindeki tek bir kanal.
 struct Channel: Identifiable, Hashable, Codable {
     let id: UUID
     let name: String
