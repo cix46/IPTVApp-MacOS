@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Yeni M3U listesi eklemek için açılan pencere (URL veya dosya).
 struct AddPlaylistSheet: View {
     @Bindable var store: PlaylistStore
     @Environment(\.dismiss) private var dismiss
