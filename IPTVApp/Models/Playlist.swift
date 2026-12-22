@@ -1,6 +1,5 @@
 import Foundation
 
-/// Kullanıcının eklediği bir M3U listesi.
 struct Playlist: Identifiable, Hashable {
     let id: UUID
     let origin: PlaylistSource
