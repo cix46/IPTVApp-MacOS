@@ -2,10 +2,6 @@ import AVFoundation
 import Foundation
 import Observation
 
-/// AVPlayer'ı saran, SwiftUI'ye durum sağlayan oynatıcı.
-///
-/// Yayın oynarken ekranın kararmasını ve kilit ekranına geçmesini engeller.
-/// Duraklatıldığında bu engel kaldırılır, böylece Mac normal şekilde uyuyabilir.
 @MainActor
 @Observable
 final class PlayerController {
@@ -45,7 +41,6 @@ final class PlayerController {
         player.play()
     }
 
-    /// Yayın oynarken ekran uykusunu ve kilit ekranını engeller; duraklayınca serbest bırakır.
     private func updateSleepPrevention(for status: AVPlayer.TimeControlStatus) {
         if status == .paused {
             if let activity = sleepActivity {
