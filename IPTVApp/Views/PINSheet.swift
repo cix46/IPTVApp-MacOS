@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// PIN belirleme, girme veya değiştirme penceresi.
 struct PINSheet: View {
 
     enum Mode {
