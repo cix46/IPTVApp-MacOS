@@ -1,7 +1,6 @@
 import Foundation
 import Observation
 
-/// Sol ve orta sütunda seçilebilen kategori.
 enum CategorySelection: Hashable {
     case all
     case favorites
@@ -22,7 +21,6 @@ enum CategorySelection: Hashable {
     }
 }
 
-/// Listeleri, seçimi, favorileri, kilidi, yenilemeyi ve oynatıcıyı bir arada tutan ana durum nesnesi.
 @MainActor
 @Observable
 final class PlaylistStore {
@@ -42,11 +40,9 @@ final class PlaylistStore {
     private(set) var isLoading = false
     private(set) var isRefreshing = false
     private(set) var lastRefreshDate: Date?
-    /// Yenileme hataları. Ekleme penceresindeki `errorMessage`'dan ayrıdır.
     private(set) var refreshError: String?
     var errorMessage: String?
     private(set) var favoriteURLs: Set<String>
-    /// Son izlenen kanallar, en yeni başta.
     private(set) var recentChannels: [Channel]
 
     let parental = ParentalControl()
@@ -61,19 +57,16 @@ final class PlaylistStore {
         recentChannels = Preferences.recentChannels
     }
 
-    // MARK: - Seçim ve görünen kanallar
 
     var selectedPlaylist: Playlist? {
         playlists.first { $0.id == selectedPlaylistID }
     }
 
-    /// Seçili kategori bir kategori ise adı, değilse nil.
     var groupFilter: String? {
         if case .group(let name) = selection { return name }
         return nil
     }
 
-    /// Seçime, aramaya ve ebeveyn kilidine göre görünen kanallar.
     var visibleChannels: [Channel] {
         let base: [Channel]
         switch selection {
@@ -93,7 +86,6 @@ final class PlaylistStore {
         }
     }
 
-    // MARK: - Liste ekleme, silme, geri yükleme
 
     func addPlaylist(from urlString: String) async {
         let trimmed = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -117,7 +109,6 @@ final class PlaylistStore {
         }
     }
 
-    /// Listeyi kaldırır. Listedeki kanallar favorilerden de çıkar.
     func removePlaylist(_ id: Playlist.ID) {
         guard let removed = playlists.first(where: { $0.id == id }) else { return }
         playlists.removeAll { $0.id == id }
@@ -135,7 +126,6 @@ final class PlaylistStore {
         }
     }
 
-    /// Listeye kendi adını verir. Boş bırakılırsa kaynak adresi gösterilir.
     func renamePlaylist(_ id: Playlist.ID, to newName: String) {
         guard let index = playlists.firstIndex(where: { $0.id == id }) else { return }
         let origin = playlists[index].origin
@@ -148,7 +138,6 @@ final class PlaylistStore {
         playlists[index] = Playlist(id: id, origin: origin, channels: playlists[index].channels)
     }
 
-    /// Uygulama açılışında kayıtlı listeleri yükler, son kanalı devam ettirir ve otomatik yenilemeyi başlatır.
     func restore() async {
         guard playlists.isEmpty else { return }
         isLoading = true
@@ -204,21 +193,16 @@ final class PlaylistStore {
         player.play(channel)
     }
 
-    // MARK: - Yenileme
 
-    /// Seçili listeyi kaynağından yeniden çeker.
     func refreshSelected() async {
         guard let playlist = selectedPlaylist else { return }
         await refresh([playlist])
     }
 
-    /// Tüm listeleri yeniden çeker.
     func refreshAll() async {
         await refresh(playlists)
     }
 
-    /// Listeleri sırayla yeniler. Hata olursa eski kanallar korunur.
-    /// Oynatılan kanal yenilemeden etkilenmez; yalnızca liste güncellenir.
     private func refresh(_ targets: [Playlist]) async {
         guard !targets.isEmpty, !isRefreshing else { return }
         isRefreshing = true
@@ -244,7 +228,6 @@ final class PlaylistStore {
         autoRefreshTask = Task { [weak self] in
             while !Task.isCancelled {
                 let minutes = AppSettings.refreshIntervalMinutes()
-                // Kapalıyken de dakikada bir kontrol edilir; ayar değişikliği bu sayede yakalanır.
                 let delay: Duration = minutes > 0 ? .seconds(minutes * 60) : .seconds(60)
                 try? await Task.sleep(for: delay)
                 guard minutes > 0 else { continue }
@@ -254,7 +237,6 @@ final class PlaylistStore {
         }
     }
 
-    // MARK: - Oynatma ve favoriler
 
     func play(_ channel: Channel) {
         player.play(channel)
@@ -284,9 +266,7 @@ final class PlaylistStore {
         Preferences.favoriteURLs = favoriteURLs
     }
 
-    // MARK: - Kanal numarası ile geçiş
 
-    /// Rakam tuşlarını biriktirir; kısa bir süre sonra o numaradaki kanalı açar.
     func handleDigit(_ digit: Character) {
         numberBuffer.append(digit)
         numberTask?.cancel()
@@ -307,9 +287,7 @@ final class PlaylistStore {
         play(channels[number - 1])
     }
 
-    // MARK: - Süzme
 
-    /// Saf fonksiyon; test edilebilmesi için dışarıda tutuldu.
     static func filter(
         _ channels: [Channel],
         group: String?,
