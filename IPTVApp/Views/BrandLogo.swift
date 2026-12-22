@@ -1,8 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Çayır Bilişim logosu. Dosya uygulama paketinin Resources klasöründen okunur,
-/// bu sayede Xcode olmadan derlenen pakette de çalışır.
+
 struct BrandLogo: View {
     var body: some View {
         if let image = Self.image {
