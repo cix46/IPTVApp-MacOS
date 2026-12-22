@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Uygulama ayarları penceresi (⌘,).
 struct SettingsView: View {
     @AppStorage(AppSettingKey.refreshIntervalMinutes) private var refreshInterval = 60
     @AppStorage(AppSettingKey.resumeOnLaunch) private var resumeOnLaunch = true
