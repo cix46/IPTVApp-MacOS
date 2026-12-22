@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Listeye özel ad vermek için küçük pencere.
 struct RenamePlaylistSheet: View {
     let playlist: Playlist
     let onSave: (String) -> Void
