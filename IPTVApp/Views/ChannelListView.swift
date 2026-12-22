@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Orta sütun: seçili kategorinin kanal listesi, arama ve favori düğmeleri.
 struct ChannelListView: View {
     @Bindable var store: PlaylistStore
     let onUnlockRequest: () -> Void
@@ -87,7 +86,6 @@ struct ChannelListView: View {
     }
 
     private var channelList: some View {
-        // Numara yalnızca arama yokken gösterilir; rakam tuşları da bu sıraya göre çalışır.
         let channels = store.visibleChannels
         return List {
             ForEach(Array(channels.enumerated()), id: \.element.id) { index, channel in
