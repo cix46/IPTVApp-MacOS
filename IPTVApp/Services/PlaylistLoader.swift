@@ -1,6 +1,5 @@
 import Foundation
 
-/// M3U listesini uzak adresten veya yerel dosyadan yükler.
 enum PlaylistLoader {
 
     enum LoaderError: Error, LocalizedError {
@@ -31,7 +30,6 @@ enum PlaylistLoader {
         return try M3UParser.parse(try decode(data))
     }
 
-    /// Önce UTF-8, olmazsa Türkçe Windows kod sayfasını (1254) dener.
     private static func decode(_ data: Data) throws -> String {
         if let text = String(data: data, encoding: .utf8) {
             return text
