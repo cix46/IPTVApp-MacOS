@@ -14,12 +14,7 @@ enum M3UParserError: Error, LocalizedError {
     }
 }
 
-/// M3U / M3U8 metnini `Channel` dizisine çevirir.
-///
-/// Desteklenen etiketler:
-/// - `#EXTINF` satırındaki `group-title`, `tvg-logo`, `tvg-id` özellikleri
-/// - Virgülden sonraki kanal adı
-/// Bilinmeyen `#` satırları yok sayılır.
+
 struct M3UParser {
 
     private struct PendingInfo {
@@ -30,7 +25,6 @@ struct M3UParser {
     }
 
     private static let attributeRegex: NSRegularExpression = {
-        // Örnek: tvg-logo="http://..." group-title="Haberler"
         try! NSRegularExpression(pattern: #"([A-Za-z0-9_-]+)="([^"]*)""#)
     }()
 
@@ -38,7 +32,6 @@ struct M3UParser {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw M3UParserError.emptyContent }
 
-        // UTF-8 BOM varsa temizle
         let content = trimmed.hasPrefix("\u{FEFF}") ? String(trimmed.dropFirst()) : trimmed
 
         var channels: [Channel] = []
@@ -53,7 +46,6 @@ struct M3UParser {
             } else if line.hasPrefix("#") {
                 continue
             } else {
-                // Bu bir medya adresi satırı
                 guard let url = URL(string: line), url.scheme != nil else {
                     pending = nil
                     continue
@@ -78,18 +70,13 @@ struct M3UParser {
         return channels
     }
 
-    // MARK: - Yardımcılar
-
-    /// `#EXTINF:-1 tvg-id="..." group-title="...",Kanal Adı` satırını çözer.
     private static func parseExtInf(_ line: String) -> PendingInfo {
         var info = PendingInfo()
 
-        // Kanal adı: son virgülden sonrası
         if let commaRange = line.range(of: ",", options: .backwards) {
             info.name = String(line[commaRange.upperBound...]).trimmingCharacters(in: .whitespaces)
         }
 
-        // Özellikler: virgülden önceki kısım
         let headerEnd = line.range(of: ",", options: .backwards)?.lowerBound ?? line.endIndex
         let header = String(line[..<headerEnd])
         let nsHeader = header as NSString
@@ -116,7 +103,6 @@ struct M3UParser {
 }
 
 private extension String {
-    /// Boş değilse self, boşsa nil döner.
     var nonEmpty: String? {
         isEmpty ? nil : self
     }
