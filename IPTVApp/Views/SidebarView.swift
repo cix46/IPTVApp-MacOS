@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Sol kenar çubuğu: liste seçimi, favoriler ve kategoriler.
 struct SidebarView: View {
     @Bindable var store: PlaylistStore
     let onToggleLock: (String) -> Void
