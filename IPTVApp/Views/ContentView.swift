@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// Ana pencere. İki görünümü vardır:
-/// - Normal: kategoriler, kanal listesi ve oynatıcı yan yana.
-/// - Sinema: yalnızca oynatıcı, pencerenin ya da ekranın tamamını kaplar.
+
 struct ContentView: View {
     @State private var store = PlaylistStore()
     @State private var showingAddSheet = false
@@ -108,7 +106,6 @@ struct ContentView: View {
             cinemaMode = true
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didEnterFullScreenNotification)) { _ in
-            // Yeşil düğme gibi uygulama dışı yollarla tam ekrana geçilirse de sinema modu açılsın.
             cinemaMode = true
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.willExitFullScreenNotification)) { _ in
@@ -127,7 +124,6 @@ struct ContentView: View {
         })
     }
 
-    // MARK: - Görünümler
 
     private var splitView: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
@@ -150,7 +146,6 @@ struct ContentView: View {
         }
     }
 
-    /// Yalnızca oynatıcı. Pencerenin tamamını kaplar, kenarlarda hiçbir şey kalmaz.
     private var cinemaView: some View {
         PlayerView(player: store.player)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -168,9 +163,7 @@ struct ContentView: View {
             }
     }
 
-    // MARK: - Eylemler
 
-    /// Tam ekranda ise tam ekrandan çıkar; değilse sinema modundan çıkar.
     private func handleExit() {
         if let window = mainWindow, window.styleMask.contains(.fullScreen) {
             window.toggleFullScreen(nil)
@@ -179,8 +172,6 @@ struct ContentView: View {
         }
     }
 
-    /// Pencereyi macOS tam ekranına alır. Girerken sinema modunu doğrudan açar,
-    /// böylece kenar çubuğu ve liste tam ekranda kalmaz.
     private func toggleFullScreen() {
         guard let window = mainWindow ?? NSApp.keyWindow ?? NSApp.windows.first(where: { $0.isVisible }) else { return }
         if !window.styleMask.contains(.fullScreen) {
@@ -189,7 +180,6 @@ struct ContentView: View {
         window.toggleFullScreen(nil)
     }
 
-    /// Kategoriyi kilitler veya kilidini kaldırır. PIN yoksa önce belirletilir.
     private func requestToggleLock(_ group: String) {
         if store.parental.hasPIN {
             store.parental.toggleLock(group)
