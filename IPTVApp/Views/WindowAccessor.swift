@@ -1,8 +1,6 @@
 import AppKit
 import SwiftUI
 
-/// SwiftUI penceresinin altta yatan NSWindow nesnesini yakalar.
-/// Tam ekran düğmesinin doğru pencereyi bulabilmesi için kullanılır.
 struct WindowAccessor: NSViewRepresentable {
     let onResolve: (NSWindow) -> Void
 
